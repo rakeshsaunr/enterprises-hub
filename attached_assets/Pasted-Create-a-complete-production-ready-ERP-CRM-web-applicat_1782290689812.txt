@@ -1,0 +1,132 @@
+Create a complete production-ready ERP + CRM web application for my company "Rakesh Saunr Digital Services".
+
+Company Details:
+- Company Name: Rakesh Saunr Digital Services
+- Industry: Website Development, SEO, Digital Marketing, Software Development, Graphic Design
+- Owner: Rakesh Saunr
+
+Tech Stack:
+- Frontend: React.js + Material UI
+- Backend: Node.js + Express.js
+- Database: MongoDB
+- Authentication: JWT + Role Based Access Control
+- Charts: Chart.js
+- State Management: Redux Toolkit
+
+User Roles:
+1. Super Admin
+2. Admin
+3. Employee
+4. Client
+
+Modules Required:
+
+1. Dashboard
+- Total Leads
+- Total Clients
+- Active Projects
+- Revenue
+- Pending Payments
+- SEO Projects
+- Monthly Analytics Charts
+
+2. CRM & Lead Management
+- Add/Edit/Delete Leads
+- Lead Source
+- Follow-up Reminders
+- Lead Status Pipeline
+- Convert Lead to Client
+
+3. Client Management
+- Client Profile
+- Contact Information
+- Project History
+- Documents Upload
+- Communication Notes
+
+4. Project Management
+- Create Projects
+- Assign Team Members
+- Task Management
+- Deadlines
+- Project Progress Tracking
+- Kanban Board
+
+5. Employee Management
+- Employee Profiles
+- Attendance
+- Leave Management
+- Salary Records
+- Performance Tracking
+
+6. Invoice & Billing
+- GST Invoice Generation
+- Payment Tracking
+- Expense Management
+- Revenue Reports
+- PDF Invoice Download
+
+7. SEO Management
+- SEO Projects
+- Keywords Tracking
+- Backlinks Tracking
+- Monthly SEO Reports
+- Ranking Monitoring
+
+8. Domain & Hosting Management
+- Domain Records
+- Hosting Details
+- SSL Monitoring
+- Renewal Reminders
+- Expiry Alerts
+
+9. Support Ticket System
+- Client Tickets
+- Ticket Status
+- Internal Notes
+- Email Notifications
+
+10. Reports & Analytics
+- Revenue Reports
+- Client Reports
+- Employee Reports
+- SEO Reports
+- Export PDF and Excel
+
+UI/UX Requirements:
+- Modern SaaS Dashboard Design
+- Material UI Components
+- Fully Responsive Mobile/Desktop Layout
+- Dark/Light Mode
+- Professional Sidebar Navigation
+- Advanced Search & Filters
+- Data Tables with Pagination
+- Toast Notifications
+- Loading Skeletons
+
+Security:
+- JWT Authentication
+- Role Based Permissions
+- Password Hashing
+- Secure APIs
+- Audit Logs
+
+Generate:
+- Complete Folder Structure
+- MongoDB Schemas
+- Backend APIs
+- Controllers
+- Middleware
+- React Components
+- Redux Store
+- Dashboard Pages
+- Database Models
+- Sample Data
+- Installation Guide
+- Environment Variables
+- Production Ready Code
+
+Project Name:
+"Rakesh Saunr Digital Services ERP"
+
+The application should be scalable, modern, secure, and ready for real business use.

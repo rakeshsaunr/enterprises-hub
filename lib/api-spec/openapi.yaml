@@ -1,22 +1,32 @@
 openapi: 3.1.0
 info:
-  # Do not change the title, if the title changes, the import paths will be broken
   title: Api
   version: 0.1.0
-  description: API specification
+  description: Rakesh Saunr Digital Services ERP API
 servers:
   - url: /api
     description: Base API path
 tags:
   - name: health
-    description: Health operations
+  - name: auth
+  - name: dashboard
+  - name: leads
+  - name: clients
+  - name: projects
+  - name: tasks
+  - name: employees
+  - name: invoices
+  - name: seo
+  - name: domains
+  - name: tickets
+  - name: reports
+
 paths:
   /healthz:
     get:
       operationId: healthCheck
       tags: [health]
       summary: Health check
-      description: Returns server health status
       responses:
         "200":
           description: Healthy
@@ -24,13 +34,2736 @@ paths:
             application/json:
               schema:
                 $ref: "#/components/schemas/HealthStatus"
+
+  # Auth
+  /auth/login:
+    post:
+      operationId: login
+      tags: [auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LoginInput"
+      responses:
+        "200":
+          description: Login successful
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/AuthResponse"
+
+  /auth/me:
+    get:
+      operationId: getMe
+      tags: [auth]
+      responses:
+        "200":
+          description: Current user
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /auth/users:
+    get:
+      operationId: listUsers
+      tags: [auth]
+      responses:
+        "200":
+          description: List of users
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/User"
+    post:
+      operationId: createUser
+      tags: [auth]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+
+  /auth/users/{id}:
+    get:
+      operationId: getUser
+      tags: [auth]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: User
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    patch:
+      operationId: updateUser
+      tags: [auth]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/UserUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/User"
+    delete:
+      operationId: deleteUser
+      tags: [auth]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  # Dashboard
+  /dashboard/stats:
+    get:
+      operationId: getDashboardStats
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Dashboard summary statistics
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DashboardStats"
+
+  /dashboard/revenue-chart:
+    get:
+      operationId: getRevenueChart
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Monthly revenue data
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/RevenueChartPoint"
+
+  /dashboard/recent-activity:
+    get:
+      operationId: getRecentActivity
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Recent activity feed
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ActivityItem"
+
+  /dashboard/project-status:
+    get:
+      operationId: getProjectStatusBreakdown
+      tags: [dashboard]
+      responses:
+        "200":
+          description: Projects by status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/StatusCount"
+
+  # Leads
+  /leads:
+    get:
+      operationId: listLeads
+      tags: [leads]
+      responses:
+        "200":
+          description: List of leads
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Lead"
+    post:
+      operationId: createLead
+      tags: [leads]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+
+  /leads/{id}:
+    get:
+      operationId: getLead
+      tags: [leads]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Lead
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+    patch:
+      operationId: updateLead
+      tags: [leads]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Lead"
+    delete:
+      operationId: deleteLead
+      tags: [leads]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /leads/{id}/convert:
+    post:
+      operationId: convertLeadToClient
+      tags: [leads]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeadConvertInput"
+      responses:
+        "200":
+          description: Converted to client
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+
+  /leads/pipeline:
+    get:
+      operationId: getLeadPipeline
+      tags: [leads]
+      responses:
+        "200":
+          description: Leads grouped by status
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/PipelineStage"
+
+  # Clients
+  /clients:
+    get:
+      operationId: listClients
+      tags: [clients]
+      responses:
+        "200":
+          description: List of clients
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Client"
+    post:
+      operationId: createClient
+      tags: [clients]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+
+  /clients/{id}:
+    get:
+      operationId: getClient
+      tags: [clients]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Client
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+    patch:
+      operationId: updateClient
+      tags: [clients]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Client"
+    delete:
+      operationId: deleteClient
+      tags: [clients]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /clients/{id}/notes:
+    get:
+      operationId: listClientNotes
+      tags: [clients]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Client notes
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/ClientNote"
+    post:
+      operationId: createClientNote
+      tags: [clients]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ClientNoteInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientNote"
+
+  # Projects
+  /projects:
+    get:
+      operationId: listProjects
+      tags: [projects]
+      responses:
+        "200":
+          description: List of projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Project"
+    post:
+      operationId: createProject
+      tags: [projects]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+
+  /projects/{id}:
+    get:
+      operationId: getProject
+      tags: [projects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    patch:
+      operationId: updateProject
+      tags: [projects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ProjectUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Project"
+    delete:
+      operationId: deleteProject
+      tags: [projects]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  # Tasks
+  /tasks:
+    get:
+      operationId: listTasks
+      tags: [tasks]
+      parameters:
+        - name: projectId
+          in: query
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: List of tasks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Task"
+    post:
+      operationId: createTask
+      tags: [tasks]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+
+  /tasks/{id}:
+    get:
+      operationId: getTask
+      tags: [tasks]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Task
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+    patch:
+      operationId: updateTask
+      tags: [tasks]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TaskUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Task"
+    delete:
+      operationId: deleteTask
+      tags: [tasks]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  # Employees
+  /employees:
+    get:
+      operationId: listEmployees
+      tags: [employees]
+      responses:
+        "200":
+          description: List of employees
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Employee"
+    post:
+      operationId: createEmployee
+      tags: [employees]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmployeeInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Employee"
+
+  /employees/{id}:
+    get:
+      operationId: getEmployee
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Employee
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Employee"
+    patch:
+      operationId: updateEmployee
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/EmployeeUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Employee"
+    delete:
+      operationId: deleteEmployee
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /employees/{id}/attendance:
+    get:
+      operationId: listAttendance
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Attendance records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Attendance"
+    post:
+      operationId: markAttendance
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/AttendanceInput"
+      responses:
+        "201":
+          description: Marked
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Attendance"
+
+  /employees/{id}/leaves:
+    get:
+      operationId: listLeaves
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Leave records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Leave"
+    post:
+      operationId: createLeave
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/LeaveInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Leave"
+
+  /employees/{id}/salary:
+    get:
+      operationId: listSalaryRecords
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Salary records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SalaryRecord"
+    post:
+      operationId: createSalaryRecord
+      tags: [employees]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SalaryRecordInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SalaryRecord"
+
+  # Invoices
+  /invoices:
+    get:
+      operationId: listInvoices
+      tags: [invoices]
+      responses:
+        "200":
+          description: List of invoices
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Invoice"
+    post:
+      operationId: createInvoice
+      tags: [invoices]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  /invoices/{id}:
+    get:
+      operationId: getInvoice
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Invoice
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+    patch:
+      operationId: updateInvoice
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/InvoiceUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+    delete:
+      operationId: deleteInvoice
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /invoices/{id}/pay:
+    post:
+      operationId: markInvoicePaid
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/PaymentInput"
+      responses:
+        "200":
+          description: Payment recorded
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Invoice"
+
+  /expenses:
+    get:
+      operationId: listExpenses
+      tags: [invoices]
+      responses:
+        "200":
+          description: List of expenses
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Expense"
+    post:
+      operationId: createExpense
+      tags: [invoices]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+
+  /expenses/{id}:
+    patch:
+      operationId: updateExpense
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/ExpenseUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Expense"
+    delete:
+      operationId: deleteExpense
+      tags: [invoices]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  # SEO
+  /seo-projects:
+    get:
+      operationId: listSeoProjects
+      tags: [seo]
+      responses:
+        "200":
+          description: SEO projects
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/SeoProject"
+    post:
+      operationId: createSeoProject
+      tags: [seo]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SeoProjectInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoProject"
+
+  /seo-projects/{id}:
+    get:
+      operationId: getSeoProject
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: SEO project
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoProject"
+    patch:
+      operationId: updateSeoProject
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/SeoProjectUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoProject"
+    delete:
+      operationId: deleteSeoProject
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /seo-projects/{id}/keywords:
+    get:
+      operationId: listKeywords
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Keywords
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Keyword"
+    post:
+      operationId: createKeyword
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/KeywordInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Keyword"
+
+  /seo-projects/{id}/backlinks:
+    get:
+      operationId: listBacklinks
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Backlinks
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Backlink"
+    post:
+      operationId: createBacklink
+      tags: [seo]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/BacklinkInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Backlink"
+
+  # Domains
+  /domains:
+    get:
+      operationId: listDomains
+      tags: [domains]
+      responses:
+        "200":
+          description: Domain records
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Domain"
+    post:
+      operationId: createDomain
+      tags: [domains]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DomainInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Domain"
+
+  /domains/{id}:
+    get:
+      operationId: getDomain
+      tags: [domains]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Domain
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Domain"
+    patch:
+      operationId: updateDomain
+      tags: [domains]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DomainUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Domain"
+    delete:
+      operationId: deleteDomain
+      tags: [domains]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /domains/expiring:
+    get:
+      operationId: getExpiringDomains
+      tags: [domains]
+      responses:
+        "200":
+          description: Domains expiring soon
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Domain"
+
+  # Support Tickets
+  /tickets:
+    get:
+      operationId: listTickets
+      tags: [tickets]
+      responses:
+        "200":
+          description: Support tickets
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/Ticket"
+    post:
+      operationId: createTicket
+      tags: [tickets]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+
+  /tickets/{id}:
+    get:
+      operationId: getTicket
+      tags: [tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ticket
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+    patch:
+      operationId: updateTicket
+      tags: [tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketUpdate"
+      responses:
+        "200":
+          description: Updated
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Ticket"
+    delete:
+      operationId: deleteTicket
+      tags: [tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Deleted
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/DeleteResponse"
+
+  /tickets/{id}/replies:
+    get:
+      operationId: listTicketReplies
+      tags: [tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      responses:
+        "200":
+          description: Ticket replies
+          content:
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: "#/components/schemas/TicketReply"
+    post:
+      operationId: createTicketReply
+      tags: [tickets]
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: integer
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/TicketReplyInput"
+      responses:
+        "201":
+          description: Created
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/TicketReply"
+
+  # Reports
+  /reports/revenue:
+    get:
+      operationId: getRevenueReport
+      tags: [reports]
+      responses:
+        "200":
+          description: Revenue report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/RevenueReport"
+
+  /reports/clients:
+    get:
+      operationId: getClientReport
+      tags: [reports]
+      responses:
+        "200":
+          description: Client report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/ClientReport"
+
+  /reports/employees:
+    get:
+      operationId: getEmployeeReport
+      tags: [reports]
+      responses:
+        "200":
+          description: Employee report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/EmployeeReport"
+
+  /reports/seo:
+    get:
+      operationId: getSeoReport
+      tags: [reports]
+      responses:
+        "200":
+          description: SEO report
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/SeoReport"
+
 components:
   schemas:
     HealthStatus:
       type: object
+      required: [status]
       properties:
         status:
           type: string
-      required:
-        - status
 
+    DeleteResponse:
+      type: object
+      required: [success]
+      properties:
+        success:
+          type: boolean
+
+    # Auth
+    LoginInput:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+        password:
+          type: string
+
+    AuthResponse:
+      type: object
+      required: [token, user]
+      properties:
+        token:
+          type: string
+        user:
+          $ref: "#/components/schemas/User"
+
+    User:
+      type: object
+      required: [id, name, email, role]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, admin, employee, client]
+        isActive:
+          type: boolean
+        createdAt:
+          type: string
+
+    UserInput:
+      type: object
+      required: [name, email, password, role]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        password:
+          type: string
+        role:
+          type: string
+          enum: [super_admin, admin, employee, client]
+
+    UserUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        role:
+          type: string
+        isActive:
+          type: boolean
+
+    # Dashboard
+    DashboardStats:
+      type: object
+      required: [totalLeads, totalClients, activeProjects, totalRevenue, pendingPayments, seoProjects, openTickets]
+      properties:
+        totalLeads:
+          type: integer
+        totalClients:
+          type: integer
+        activeProjects:
+          type: integer
+        totalRevenue:
+          type: number
+        pendingPayments:
+          type: number
+        seoProjects:
+          type: integer
+        openTickets:
+          type: integer
+        totalEmployees:
+          type: integer
+
+    RevenueChartPoint:
+      type: object
+      required: [month, revenue, expenses]
+      properties:
+        month:
+          type: string
+        revenue:
+          type: number
+        expenses:
+          type: number
+
+    ActivityItem:
+      type: object
+      required: [id, type, description, createdAt]
+      properties:
+        id:
+          type: integer
+        type:
+          type: string
+        description:
+          type: string
+        entityId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    StatusCount:
+      type: object
+      required: [status, count]
+      properties:
+        status:
+          type: string
+        count:
+          type: integer
+
+    # Leads
+    Lead:
+      type: object
+      required: [id, name, email, phone, status, source, service, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [new, contacted, qualified, proposal, negotiation, won, lost]
+        source:
+          type: string
+          enum: [website, referral, social_media, email_campaign, cold_call, other]
+        service:
+          type: string
+        budget:
+          type: ["number", "null"]
+        notes:
+          type: ["string", "null"]
+        followUpDate:
+          type: ["string", "null"]
+        assignedTo:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    LeadInput:
+      type: object
+      required: [name, email, phone, status, source, service]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: string
+        status:
+          type: string
+        source:
+          type: string
+        service:
+          type: string
+        budget:
+          type: number
+        notes:
+          type: string
+        followUpDate:
+          type: string
+        assignedTo:
+          type: integer
+
+    LeadUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        company:
+          type: string
+        status:
+          type: string
+        source:
+          type: string
+        service:
+          type: string
+        budget:
+          type: number
+        notes:
+          type: string
+        followUpDate:
+          type: string
+        assignedTo:
+          type: integer
+
+    LeadConvertInput:
+      type: object
+      required: [contactPerson, email, phone]
+      properties:
+        contactPerson:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        gstNumber:
+          type: string
+
+    PipelineStage:
+      type: object
+      required: [status, count, leads]
+      properties:
+        status:
+          type: string
+        count:
+          type: integer
+        leads:
+          type: array
+          items:
+            $ref: "#/components/schemas/Lead"
+
+    # Clients
+    Client:
+      type: object
+      required: [id, companyName, contactPerson, email, phone, status, createdAt]
+      properties:
+        id:
+          type: integer
+        companyName:
+          type: string
+        contactPerson:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: ["string", "null"]
+        gstNumber:
+          type: ["string", "null"]
+        website:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [active, inactive, prospect]
+        industry:
+          type: ["string", "null"]
+        totalProjects:
+          type: integer
+        totalRevenue:
+          type: number
+        createdAt:
+          type: string
+
+    ClientInput:
+      type: object
+      required: [companyName, contactPerson, email, phone]
+      properties:
+        companyName:
+          type: string
+        contactPerson:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        gstNumber:
+          type: string
+        website:
+          type: string
+        status:
+          type: string
+        industry:
+          type: string
+
+    ClientUpdate:
+      type: object
+      properties:
+        companyName:
+          type: string
+        contactPerson:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        address:
+          type: string
+        gstNumber:
+          type: string
+        website:
+          type: string
+        status:
+          type: string
+        industry:
+          type: string
+
+    ClientNote:
+      type: object
+      required: [id, clientId, note, createdAt]
+      properties:
+        id:
+          type: integer
+        clientId:
+          type: integer
+        note:
+          type: string
+        createdBy:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    ClientNoteInput:
+      type: object
+      required: [note]
+      properties:
+        note:
+          type: string
+        createdBy:
+          type: integer
+
+    # Projects
+    Project:
+      type: object
+      required: [id, name, status, priority, startDate, clientId, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        description:
+          type: ["string", "null"]
+        clientId:
+          type: integer
+        clientName:
+          type: ["string", "null"]
+        status:
+          type: string
+          enum: [planning, in_progress, on_hold, completed, cancelled]
+        priority:
+          type: string
+          enum: [low, medium, high, urgent]
+        startDate:
+          type: string
+        endDate:
+          type: ["string", "null"]
+        budget:
+          type: ["number", "null"]
+        progress:
+          type: integer
+        teamMembers:
+          type: array
+          items:
+            type: integer
+        serviceType:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    ProjectInput:
+      type: object
+      required: [name, clientId, status, priority, startDate]
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        clientId:
+          type: integer
+        status:
+          type: string
+        priority:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        budget:
+          type: number
+        progress:
+          type: integer
+        teamMembers:
+          type: array
+          items:
+            type: integer
+        serviceType:
+          type: string
+
+    ProjectUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        description:
+          type: string
+        status:
+          type: string
+        priority:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        budget:
+          type: number
+        progress:
+          type: integer
+        teamMembers:
+          type: array
+          items:
+            type: integer
+        serviceType:
+          type: string
+
+    # Tasks
+    Task:
+      type: object
+      required: [id, title, projectId, status, priority, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        description:
+          type: ["string", "null"]
+        projectId:
+          type: integer
+        assignedTo:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [todo, in_progress, review, done]
+        priority:
+          type: string
+          enum: [low, medium, high, urgent]
+        dueDate:
+          type: ["string", "null"]
+        estimatedHours:
+          type: ["number", "null"]
+        createdAt:
+          type: string
+
+    TaskInput:
+      type: object
+      required: [title, projectId, status, priority]
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        projectId:
+          type: integer
+        assignedTo:
+          type: integer
+        status:
+          type: string
+        priority:
+          type: string
+        dueDate:
+          type: string
+        estimatedHours:
+          type: number
+
+    TaskUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        description:
+          type: string
+        assignedTo:
+          type: integer
+        status:
+          type: string
+        priority:
+          type: string
+        dueDate:
+          type: string
+        estimatedHours:
+          type: number
+
+    # Employees
+    Employee:
+      type: object
+      required: [id, name, email, phone, department, designation, joiningDate, status, salary, createdAt]
+      properties:
+        id:
+          type: integer
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        department:
+          type: string
+        designation:
+          type: string
+        joiningDate:
+          type: string
+        status:
+          type: string
+          enum: [active, inactive, on_leave]
+        salary:
+          type: number
+        userId:
+          type: ["integer", "null"]
+        address:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    EmployeeInput:
+      type: object
+      required: [name, email, phone, department, designation, joiningDate, salary]
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        department:
+          type: string
+        designation:
+          type: string
+        joiningDate:
+          type: string
+        status:
+          type: string
+        salary:
+          type: number
+        userId:
+          type: integer
+        address:
+          type: string
+
+    EmployeeUpdate:
+      type: object
+      properties:
+        name:
+          type: string
+        email:
+          type: string
+        phone:
+          type: string
+        department:
+          type: string
+        designation:
+          type: string
+        status:
+          type: string
+        salary:
+          type: number
+        address:
+          type: string
+
+    Attendance:
+      type: object
+      required: [id, employeeId, date, status, createdAt]
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: integer
+        date:
+          type: string
+        status:
+          type: string
+          enum: [present, absent, half_day, on_leave]
+        checkIn:
+          type: ["string", "null"]
+        checkOut:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    AttendanceInput:
+      type: object
+      required: [date, status]
+      properties:
+        date:
+          type: string
+        status:
+          type: string
+        checkIn:
+          type: string
+        checkOut:
+          type: string
+
+    Leave:
+      type: object
+      required: [id, employeeId, type, startDate, endDate, status, reason, createdAt]
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: integer
+        type:
+          type: string
+          enum: [casual, sick, earned, maternity, unpaid]
+        startDate:
+          type: string
+        endDate:
+          type: string
+        status:
+          type: string
+          enum: [pending, approved, rejected]
+        reason:
+          type: string
+        createdAt:
+          type: string
+
+    LeaveInput:
+      type: object
+      required: [type, startDate, endDate, reason]
+      properties:
+        type:
+          type: string
+        startDate:
+          type: string
+        endDate:
+          type: string
+        reason:
+          type: string
+        status:
+          type: string
+
+    SalaryRecord:
+      type: object
+      required: [id, employeeId, month, year, basicSalary, netSalary, status, createdAt]
+      properties:
+        id:
+          type: integer
+        employeeId:
+          type: integer
+        month:
+          type: integer
+        year:
+          type: integer
+        basicSalary:
+          type: number
+        deductions:
+          type: number
+        bonuses:
+          type: number
+        netSalary:
+          type: number
+        status:
+          type: string
+          enum: [pending, paid]
+        paidOn:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    SalaryRecordInput:
+      type: object
+      required: [month, year, basicSalary, netSalary]
+      properties:
+        month:
+          type: integer
+        year:
+          type: integer
+        basicSalary:
+          type: number
+        deductions:
+          type: number
+        bonuses:
+          type: number
+        netSalary:
+          type: number
+        status:
+          type: string
+        paidOn:
+          type: string
+
+    # Invoices
+    Invoice:
+      type: object
+      required: [id, invoiceNumber, clientId, amount, gstAmount, totalAmount, status, dueDate, createdAt]
+      properties:
+        id:
+          type: integer
+        invoiceNumber:
+          type: string
+        clientId:
+          type: integer
+        clientName:
+          type: ["string", "null"]
+        projectId:
+          type: ["integer", "null"]
+        description:
+          type: ["string", "null"]
+        amount:
+          type: number
+        gstRate:
+          type: number
+        gstAmount:
+          type: number
+        totalAmount:
+          type: number
+        status:
+          type: string
+          enum: [draft, sent, paid, overdue, cancelled]
+        dueDate:
+          type: string
+        paidDate:
+          type: ["string", "null"]
+        notes:
+          type: ["string", "null"]
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+        createdAt:
+          type: string
+
+    InvoiceItem:
+      type: object
+      required: [description, quantity, unitPrice, total]
+      properties:
+        description:
+          type: string
+        quantity:
+          type: number
+        unitPrice:
+          type: number
+        total:
+          type: number
+
+    InvoiceInput:
+      type: object
+      required: [clientId, amount, gstRate, gstAmount, totalAmount, dueDate]
+      properties:
+        clientId:
+          type: integer
+        projectId:
+          type: integer
+        description:
+          type: string
+        amount:
+          type: number
+        gstRate:
+          type: number
+        gstAmount:
+          type: number
+        totalAmount:
+          type: number
+        status:
+          type: string
+        dueDate:
+          type: string
+        notes:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+
+    InvoiceUpdate:
+      type: object
+      properties:
+        description:
+          type: string
+        amount:
+          type: number
+        gstRate:
+          type: number
+        gstAmount:
+          type: number
+        totalAmount:
+          type: number
+        status:
+          type: string
+        dueDate:
+          type: string
+        notes:
+          type: string
+        items:
+          type: array
+          items:
+            $ref: "#/components/schemas/InvoiceItem"
+
+    PaymentInput:
+      type: object
+      required: [paidDate]
+      properties:
+        paidDate:
+          type: string
+
+    Expense:
+      type: object
+      required: [id, title, amount, category, date, createdAt]
+      properties:
+        id:
+          type: integer
+        title:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        date:
+          type: string
+        description:
+          type: ["string", "null"]
+        projectId:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    ExpenseInput:
+      type: object
+      required: [title, amount, category, date]
+      properties:
+        title:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        date:
+          type: string
+        description:
+          type: string
+        projectId:
+          type: integer
+
+    ExpenseUpdate:
+      type: object
+      properties:
+        title:
+          type: string
+        amount:
+          type: number
+        category:
+          type: string
+        date:
+          type: string
+        description:
+          type: string
+        projectId:
+          type: integer
+
+    # SEO
+    SeoProject:
+      type: object
+      required: [id, clientId, websiteUrl, status, startDate, createdAt]
+      properties:
+        id:
+          type: integer
+        clientId:
+          type: integer
+        clientName:
+          type: ["string", "null"]
+        websiteUrl:
+          type: string
+        status:
+          type: string
+          enum: [active, paused, completed]
+        startDate:
+          type: string
+        targetKeywords:
+          type: integer
+        rankedKeywords:
+          type: integer
+        monthlyTraffic:
+          type: ["integer", "null"]
+        domainAuthority:
+          type: ["integer", "null"]
+        createdAt:
+          type: string
+
+    SeoProjectInput:
+      type: object
+      required: [clientId, websiteUrl, startDate]
+      properties:
+        clientId:
+          type: integer
+        websiteUrl:
+          type: string
+        status:
+          type: string
+        startDate:
+          type: string
+        targetKeywords:
+          type: integer
+        rankedKeywords:
+          type: integer
+        monthlyTraffic:
+          type: integer
+        domainAuthority:
+          type: integer
+
+    SeoProjectUpdate:
+      type: object
+      properties:
+        websiteUrl:
+          type: string
+        status:
+          type: string
+        startDate:
+          type: string
+        targetKeywords:
+          type: integer
+        rankedKeywords:
+          type: integer
+        monthlyTraffic:
+          type: integer
+        domainAuthority:
+          type: integer
+
+    Keyword:
+      type: object
+      required: [id, seoProjectId, keyword, currentRank, createdAt]
+      properties:
+        id:
+          type: integer
+        seoProjectId:
+          type: integer
+        keyword:
+          type: string
+        currentRank:
+          type: ["integer", "null"]
+        previousRank:
+          type: ["integer", "null"]
+        searchVolume:
+          type: ["integer", "null"]
+        targetPage:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    KeywordInput:
+      type: object
+      required: [keyword]
+      properties:
+        keyword:
+          type: string
+        currentRank:
+          type: integer
+        previousRank:
+          type: integer
+        searchVolume:
+          type: integer
+        targetPage:
+          type: string
+
+    Backlink:
+      type: object
+      required: [id, seoProjectId, sourceUrl, targetUrl, status, createdAt]
+      properties:
+        id:
+          type: integer
+        seoProjectId:
+          type: integer
+        sourceUrl:
+          type: string
+        targetUrl:
+          type: string
+        domainAuthority:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [active, lost, pending]
+        createdAt:
+          type: string
+
+    BacklinkInput:
+      type: object
+      required: [sourceUrl, targetUrl]
+      properties:
+        sourceUrl:
+          type: string
+        targetUrl:
+          type: string
+        domainAuthority:
+          type: integer
+        status:
+          type: string
+
+    # Domains
+    Domain:
+      type: object
+      required: [id, domainName, registrar, expiryDate, status, createdAt]
+      properties:
+        id:
+          type: integer
+        domainName:
+          type: string
+        clientId:
+          type: ["integer", "null"]
+        clientName:
+          type: ["string", "null"]
+        registrar:
+          type: string
+        expiryDate:
+          type: string
+        status:
+          type: string
+          enum: [active, expired, expiring_soon]
+        hostingProvider:
+          type: ["string", "null"]
+        hostingExpiryDate:
+          type: ["string", "null"]
+        sslExpiry:
+          type: ["string", "null"]
+        sslStatus:
+          type: string
+          enum: [valid, expired, expiring_soon, none]
+        notes:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    DomainInput:
+      type: object
+      required: [domainName, registrar, expiryDate]
+      properties:
+        domainName:
+          type: string
+        clientId:
+          type: integer
+        registrar:
+          type: string
+        expiryDate:
+          type: string
+        status:
+          type: string
+        hostingProvider:
+          type: string
+        hostingExpiryDate:
+          type: string
+        sslExpiry:
+          type: string
+        sslStatus:
+          type: string
+        notes:
+          type: string
+
+    DomainUpdate:
+      type: object
+      properties:
+        domainName:
+          type: string
+        clientId:
+          type: integer
+        registrar:
+          type: string
+        expiryDate:
+          type: string
+        status:
+          type: string
+        hostingProvider:
+          type: string
+        hostingExpiryDate:
+          type: string
+        sslExpiry:
+          type: string
+        sslStatus:
+          type: string
+        notes:
+          type: string
+
+    # Tickets
+    Ticket:
+      type: object
+      required: [id, subject, clientId, status, priority, createdAt]
+      properties:
+        id:
+          type: integer
+        subject:
+          type: string
+        description:
+          type: ["string", "null"]
+        clientId:
+          type: integer
+        clientName:
+          type: ["string", "null"]
+        assignedTo:
+          type: ["integer", "null"]
+        status:
+          type: string
+          enum: [open, in_progress, resolved, closed]
+        priority:
+          type: string
+          enum: [low, medium, high, urgent]
+        category:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TicketInput:
+      type: object
+      required: [subject, clientId, priority]
+      properties:
+        subject:
+          type: string
+        description:
+          type: string
+        clientId:
+          type: integer
+        assignedTo:
+          type: integer
+        status:
+          type: string
+        priority:
+          type: string
+        category:
+          type: string
+
+    TicketUpdate:
+      type: object
+      properties:
+        subject:
+          type: string
+        description:
+          type: string
+        assignedTo:
+          type: integer
+        status:
+          type: string
+        priority:
+          type: string
+        category:
+          type: string
+
+    TicketReply:
+      type: object
+      required: [id, ticketId, message, isInternal, createdAt]
+      properties:
+        id:
+          type: integer
+        ticketId:
+          type: integer
+        message:
+          type: string
+        isInternal:
+          type: boolean
+        authorId:
+          type: ["integer", "null"]
+        authorName:
+          type: ["string", "null"]
+        createdAt:
+          type: string
+
+    TicketReplyInput:
+      type: object
+      required: [message]
+      properties:
+        message:
+          type: string
+        isInternal:
+          type: boolean
+        authorId:
+          type: integer
+
+    # Reports
+    RevenueReport:
+      type: object
+      required: [totalRevenue, totalExpenses, netProfit, invoicesByStatus, monthlyData]
+      properties:
+        totalRevenue:
+          type: number
+        totalExpenses:
+          type: number
+        netProfit:
+          type: number
+        pendingPayments:
+          type: number
+        invoicesByStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+        monthlyData:
+          type: array
+          items:
+            $ref: "#/components/schemas/RevenueChartPoint"
+        topClients:
+          type: array
+          items:
+            $ref: "#/components/schemas/ClientRevenueItem"
+
+    ClientRevenueItem:
+      type: object
+      required: [clientId, clientName, revenue]
+      properties:
+        clientId:
+          type: integer
+        clientName:
+          type: string
+        revenue:
+          type: number
+
+    ClientReport:
+      type: object
+      required: [totalClients, activeClients, clientsByIndustry, recentClients]
+      properties:
+        totalClients:
+          type: integer
+        activeClients:
+          type: integer
+        clientsByIndustry:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+        recentClients:
+          type: array
+          items:
+            $ref: "#/components/schemas/Client"
+
+    EmployeeReport:
+      type: object
+      required: [totalEmployees, activeEmployees, employeesByDepartment, recentAttendance]
+      properties:
+        totalEmployees:
+          type: integer
+        activeEmployees:
+          type: integer
+        employeesByDepartment:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+        totalSalaryExpense:
+          type: number
+        recentAttendance:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
+
+    SeoReport:
+      type: object
+      required: [totalProjects, activeProjects, totalKeywords, rankedKeywords]
+      properties:
+        totalProjects:
+          type: integer
+        activeProjects:
+          type: integer
+        totalKeywords:
+          type: integer
+        rankedKeywords:
+          type: integer
+        totalBacklinks:
+          type: integer
+        activeBacklinks:
+          type: integer
+        projectsByStatus:
+          type: array
+          items:
+            $ref: "#/components/schemas/StatusCount"
